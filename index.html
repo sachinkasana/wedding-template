@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Bliss - Alex & Sarah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<meta name="description" content="">
+</head>
+<body>
+    <!-- Welcome Tour Modal -->
+    <div class="modal tour-modal hidden" id="tourModal">
+        <div class="modal-overlay" onclick="closeTourModal()"></div>
+        <div class="modal-content tour-content">
+            <button class="modal-close" onclick="closeTourModal()" aria-label="Close tour">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="tour-header">
+                <div class="tour-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2>Welcome to Our Wedding Website!</h2>
+                <p>We're so excited to share our special day with you</p>
+            </div>
+            <div class="tour-features">
+                <div class="tour-feature">
+                    <div class="feature-icon">📖</div>
+                    <h4>Our Love Story</h4>
+                    <p>Discover how we met and fell in love</p>
+                </div>
+                <div class="tour-feature">
+                    <div class="feature-icon">📸</div>
+                    <h4>Photo Gallery</h4>
+                    <p>Browse our engagement and couple photos</p>
+                </div>
+                <div class="tour-feature">
+                    <div class="feature-icon">📝</div>
+                    <h4>Guest Book</h4>
+                    <p>Leave us a special message</p>
+                </div>
+                <div class="tour-feature">
+                    <div class="feature-icon">💌</div>
+                    <h4>RSVP</h4>
+                    <p>Let us know if you can make it</p>
+                </div>
+            </div>
+            <div class="tour-actions">
+                <button class="btn btn--primary" onclick="closeTourModal()">
+                    <i class="fas fa-arrow-right"></i> Let's Explore!
+                </button>
+                <label class="tour-checkbox">
+                    <input type="checkbox" id="dontShowAgain"> Don't show this again
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>Wedding Bliss</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#story" class="nav-link">Our Story</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#details" class="nav-link">Details</a></li>
+                <li><a href="#guestbook" class="nav-link">Guest Book</a></li>
+                <li><a href="#rsvp" class="nav-link">RSVP</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="couple-names">
+                <h1 class="bride-name">Sarah</h1>
+                <div class="heart-divider">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h1 class="groom-name">Alex</h1>
+            </div>
+            <p class="wedding-subtitle">are getting married!</p>
+            <div class="countdown-container">
+                <h3>Countdown to our special day</h3>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">287</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">18</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">42</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">15</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+            <button class="confetti-btn" onclick="triggerConfetti()">
+                <i class="fas fa-magic"></i> Celebrate with us!
+            </button>
+        </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section id="story" class="story-section">
+        <div class="container">
+            <h2 class="section-title">Our Love Story</h2>
+            <div class="timeline">
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">☕</div>
+                        <h3>First Met</h3>
+                        <p class="timeline-date">March 14, 2020</p>
+                        <p>We met at a coffee shop downtown. Sarah spilled her latte on Alex's laptop, and that's how our beautiful story began!</p>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🌅</div>
+                        <h3>First Date</h3>
+                        <p class="timeline-date">August 20, 2020</p>
+                        <p>Beach picnic at sunset. Alex brought homemade sandwiches, Sarah brought her guitar and we talked until the stars came out.</p>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">✈️</div>
+                        <h3>Anniversary Trip</h3>
+                        <p class="timeline-date">June 10, 2021</p>
+                        <p>Our first vacation together to Paris. We fell in love with the city and with each other all over again.</p>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">🏠</div>
+                        <h3>Moving In</h3>
+                        <p class="timeline-date">December 25, 2022</p>
+                        <p>We got our first apartment together. Spent weeks decorating and making it our perfect little home.</p>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">💍</div>
+                        <h3>The Proposal</h3>
+                        <p class="timeline-date">February 14, 2024</p>
+                        <p>Alex proposed during a hike at our favorite mountain trail. With the sunrise behind us, Sarah said YES through happy tears!</p>
+                    </div>
+                </div>
+                <div class="timeline-item animate">
+                    <div class="timeline-content">
+                        <div class="timeline-icon">💒</div>
+                        <h3>Wedding Day</h3>
+                        <p class="timeline-date">June 15, 2025</p>
+                        <p>Our special day surrounded by family and friends. The beginning of our forever adventure together!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Gallery</h2>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">All Photos</button>
+                <button class="filter-btn" data-filter="engagement">Engagement</button>
+                <button class="filter-btn" data-filter="couple">Couple</button>
+                <button class="filter-btn" data-filter="prewedding">Pre-wedding</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be populated by JavaScript -->
+                <div class="gallery-item" data-category="engagement">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop" alt="Engagement Photo" loading="lazy">
+                </div>
+                <div class="gallery-item" data-category="engagement">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=300&fit=crop" alt="Engagement Photo" loading="lazy">
+                </div>
+                <div class="gallery-item" data-category="couple">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=300&fit=crop" alt="Couple Photo" loading="lazy">
+                </div>
+                <div class="gallery-item" data-category="couple">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=300&fit=crop" alt="Couple Photo" loading="lazy">
+                </div>
+                <div class="gallery-item" data-category="prewedding">
+                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=400&h=300&fit=crop" alt="Pre-wedding Photo" loading="lazy">
+                </div>
+                <div class="gallery-item" data-category="prewedding">
+                    <img src="https://images.unsplash.com/photo-1595122865607-29cd1cf58a54?w=400&h=300&fit=crop" alt="Pre-wedding Photo" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Details -->
+    <section id="details" class="details-section">
+        <div class="container">
+            <h2 class="section-title">Wedding Details</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Ceremony</h3>
+                    <p><strong>Date:</strong> June 15, 2025</p>
+                    <p><strong>Time:</strong> 4:00 PM</p>
+                    <p><strong>Venue:</strong> Garden Paradise Resort</p>
+                    <p>123 Ocean View Drive, Malibu, CA 90265</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Reception</h3>
+                    <p><strong>Time:</strong> 6:00 PM - 11:00 PM</p>
+                    <p><strong>Venue:</strong> Same Location</p>
+                    <p>Cocktail Hour at 6:00 PM followed by Dinner at 7:30 PM</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Dress Code</h3>
+                    <p>Garden Party Elegant - Light colors encouraged, avoid white and black</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Registry</h3>
+                    <p>Your presence is our present! If you wish to give a gift, we have a registry at Target and Amazon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Book -->
+    <section id="guestbook" class="guestbook-section">
+        <div class="container">
+            <h2 class="section-title">Guest Book</h2>
+            <p class="section-subtitle">Leave us a message!</p>
+            
+            <div class="guestbook-form">
+                <form id="guestbookForm">
+                    <div class="form-group">
+                        <label class="form-label" for="guestName">Your Name</label>
+                        <input type="text" id="guestName" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="guestMessage">Your Message</label>
+                        <textarea id="guestMessage" class="form-control" rows="4" placeholder="Share your wishes for Alex & Sarah..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary">
+                        <i class="fas fa-heart"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <!-- Demo messages for immediate display -->
+                <div class="message-card">
+                    <div class="message-header">
+                        <div class="message-avatar">E</div>
+                        <div class="message-name">Emily Johnson</div>
+                    </div>
+                    <div class="message-text">So excited to celebrate your special day! You two are perfect for each other! 💕</div>
+                </div>
+                <div class="message-card">
+                    <div class="message-header">
+                        <div class="message-avatar">M</div>
+                        <div class="message-name">Michael Smith</div>
+                    </div>
+                    <div class="message-text">Congratulations! Wishing you both a lifetime of love and happiness.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="container">
+            <h2 class="section-title">RSVP</h2>
+            <p class="section-subtitle">Please let us know if you can make it!</p>
+            
+            <div class="rsvp-form">
+                <form id="rsvpForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="rsvpName">Full Name</label>
+                            <input type="text" id="rsvpName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="rsvpEmail">Email Address</label>
+                            <input type="email" id="rsvpEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="rsvpAttending">Will you be attending?</label>
+                        <select id="rsvpAttending" class="form-control" required>
+                            <option value="">Please select...</option>
+                            <option value="yes">Yes, I'll be there!</option>
+                            <option value="no">Sorry, I can't make it</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="rsvpGuests">Number of guests</label>
+                        <input type="number" id="rsvpGuests" class="form-control" placeholder="Including yourself" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="rsvpNote">Special requests or dietary restrictions</label>
+                        <textarea id="rsvpNote" class="form-control" rows="3" placeholder="Let us know if you have any special requests..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        <i class="fas fa-paper-plane"></i> Send RSVP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-controls">
+            <button class="music-btn" id="playBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <div class="music-info">
+                <span class="music-title" id="musicTitle">Perfect - Ed Sheeran</span>
+            </div>
+            <button class="music-btn" id="nextBtn">
+                <i class="fas fa-forward"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-buttons">
+        <button class="share-btn" onclick="shareOnFacebook()" title="Share on Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </button>
+        <button class="share-btn" onclick="shareOnTwitter()" title="Share on Twitter">
+            <i class="fab fa-twitter"></i>
+        </button>
+        <button class="share-btn" onclick="shareOnWhatsApp()" title="Share on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="share-btn" onclick="copyLink()" title="Copy link">
+            <i class="fas fa-link"></i>
+        </button>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="modal lightbox hidden" id="lightbox">
+        <div class="modal-overlay" onclick="closeLightbox()"></div>
+        <div class="lightbox-content">
+            <button class="modal-close" onclick="closeLightbox()" aria-label="Close lightbox">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" id="lightboxImage">
+            <div class="lightbox-nav">
+                <button class="lightbox-prev" onclick="previousImage()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="lightbox-next" onclick="nextImage()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Alex & Sarah Wedding. Made with <i class="fas fa-heart"></i> for our special day.</p>
+        </div>
+    </footer>
+
+    
+<script type="module" src="js/config-bridge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

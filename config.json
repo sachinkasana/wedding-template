@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "title": "Sachin & Neha Wedding",
+    "description": "Join us in celebrating our wedding",
+    "siteBaseUrl": "https://example.com",
+    "coverImage": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200",
+    "googleAnalyticsId": "G-XXXXXXXXXX"
+  },
+    "theme": "light",
+    "palette": {
+      "primary": "#1FB6FF",
+      "primaryContrast": "#ffffff",
+      "bg": "#f9fafb",
+      "surface": "#ffffff",
+      "text": "#0f172a",
+      "textMuted": "#64748b",
+      "cardBg": "#ffffff",
+      "cardBorder": "rgba(15, 23, 42, 0.08)"
+    },
+    "paletteDark": {
+      "primary": "#2dd4bf",
+      "primaryContrast": "#0b1020",
+      "bg": "#0b1020",
+      "surface": "#121a2b",
+      "text": "#e5e7eb",
+      "textMuted": "#9ca3af",
+      "cardBg": "#0f172a",
+      "cardBorder": "rgba(148, 163, 184, 0.15)"
+    },
+  "couple": {
+    "names": "Sachin & Neha",
+    "tagline": "Two hearts, one love",
+    "weddingDate": "2025-06-15T16:00:00"
+  },
+  "playlist": [
+    {
+      "title": "Perfect",
+      "artist": "Ed Sheeran"
+    },
+    {
+      "title": "All of Me",
+      "artist": "John Legend"
+    },
+    {
+      "title": "At Last",
+      "artist": "Etta James"
+    },
+    {
+      "title": "Make You Feel My Love",
+      "artist": "Adele"
+    }
+  ],
+  "galleryData": {
+    "engagement": [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800",
+      "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800"
+    ],
+    "couple": [
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800",
+      "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800"
+    ],
+    "prewedding": [
+      "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800",
+      "https://images.unsplash.com/photo-1595122865607-29cd1cf58a54?w=800",
+      "https://images.unsplash.com/photo-1595121290322-00c2eb44bb7d?w=800"
+    ]
+  },
+  "demoMessages": [
+    {
+      "name": "Amit",
+      "message": "Congratulations! Can't wait to celebrate."
+    },
+    {
+      "name": "Priya",
+      "message": "Wishing you a lifetime of love and happiness!"
+    }
+  ],
+  "forms": {
+    "rsvpEndpoint": "https://script.google.com/macros/s/REPLACE_WITH_YOUR_APPS_SCRIPT_ID/exec"
+  }
+}
